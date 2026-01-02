@@ -32,6 +32,36 @@ We figured this out by reading the TypeScript definitions in `node_modules/@hand
 
 ---
 
+## What's Missing from Official Docs
+
+We reviewed the official HandCash documentation (January 2, 2026) and found these critical gaps:
+
+| Gap | Official Docs | This Guide |
+|-----|---------------|------------|
+| v2→v3 migration path | Not documented | Complete before/after examples |
+| `'SAT'` currency code invalid | Not mentioned | Discovered via SDK types, must convert to BSV decimal |
+| `payments` → `receivers` rename | Not explained | Documented with examples |
+| `description` → `note` rename | Shows `description` but SDK types use `note` | Clarified what actually works |
+| `spendableSatoshiBalance` removed | Not mentioned | New `items[].spendableBalance` format documented |
+| Sats↔BSV conversion math | Not provided | Helper functions included |
+| Old `account.wallet.*` methods | Never referenced | We show both old AND new patterns |
+| Response `{ data }` wrapper | Mentioned but not emphasized | Highlighted on every method |
+
+### Sources Reviewed
+
+| Source | URL | Status |
+|--------|-----|--------|
+| HandCash Introduction | [docs.handcash.io/introduction](https://docs.handcash.io/introduction) | v3 setup only, no migration |
+| Connect Payments | [docs.handcash.io/v3/connect/payments](https://docs.handcash.io/v3/connect/payments) | Shows `receivers`, no v2 comparison |
+| Business Payouts | [docs.handcash.io/v3/business-wallet/payouts](https://docs.handcash.io/v3/business-wallet/payouts) | v3 syntax only |
+| Wallet API | [docs.handcash.io/wallet-api/manage-wallets](https://docs.handcash.io/wallet-api/manage-wallets) | Shows `items` response, no migration notes |
+| npm package | [npmjs.com/package/@handcash/sdk](https://www.npmjs.com/package/@handcash/sdk) | Returns 403, can't view README |
+| SDK TypeScript types | `node_modules/@handcash/sdk/dist/client/types.gen.d.ts` | **The real source of truth** |
+
+**Bottom line:** Official docs show how v3 works but never acknowledge v2 existed. If you have existing v2 code, you're on your own—until now.
+
+---
+
 ## Step 1: Update Your Import
 
 ### Before (v2)
